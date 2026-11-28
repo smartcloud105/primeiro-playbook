@@ -1,0 +1,19 @@
+---
+
+- name: Instalando servidor Apache
+  hosts: webservers:dbservers
+  tasks:
+#    - name: Instalando o pacote Apache
+#      yum:
+#        name: "{{ item }}"
+#        state: present
+#      loop:
+#        - httpd
+#        - mysql-server
+    - name: Iniciando servicos
+      service:
+        name: "{{ item }}"
+        state: stopped
+      loop:
+        - httpd
+        - mysqld

@@ -1,0 +1,36 @@
+---
+
+- name: Instalando servidor Apache
+  hosts: webservers
+  tasks:
+    - name: Instalando o pacote Apache
+      yum:
+        name: httpd
+        state: present
+    - name: Iniciando webserver
+      service: 
+        name: httpd
+        state: started
+        enabled: yes
+    # - name: Allow connections on multiple ports
+    #  ansible.builtin.iptables:
+    #    chain: INPUT
+    #    protocol: tcp
+    #    destination_ports:
+    #      - "80"
+    #      - "443"
+    #      - "8081:8083"
+    #    jump: ACCEPT
+    - name: Liberando porta de firewall
+      firewalld:
+        service: http
+        permanente: yes
+        state: enabled
+        immediate: yes  
+    - name: Copiando Index.html
+      copy:
+        src: index.html
+        dest: /var/www/html/index.html
+        owner: root
+        group: root
+        mode: 660

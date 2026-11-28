@@ -1,0 +1,8 @@
+---
+
+- name: Facts Dump
+  hosts: all
+  tasks: 
+  - name: Exibindo todas as facts
+    debug:
+      var: ansible_facts

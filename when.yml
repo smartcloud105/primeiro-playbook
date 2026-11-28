@@ -1,0 +1,24 @@
+---
+
+- name: Instalando servidor Apache
+  hosts: webservers:dbservers
+  gather_facts: yes
+  vars:
+    serv:   
+      - httpd
+      - mysqld
+
+  tasks:
+
+    - name: Coletar informações dos serviços
+      ansible.builtin.service_facts:
+
+    - name: Iniciando servicos
+      service:
+        name: "{{ item }}"
+        state: restarted
+      loop:
+        - httpd
+        - mysqld
+      when: ansible_facts.services['httpd.service'].state != 'started'
+
